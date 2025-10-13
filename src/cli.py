@@ -5,29 +5,33 @@ import sys
 # with the actual calculation functions.
 from calculator import add, subtract, multiply, divide, power, square_root
 
+
 @click.command()
-@click.argument('operation')
-@click.argument('num1', type=float)
-@click.argument('num2', type=float, required=False)
+@click.argument("operation")
+@click.argument("num1", type=float)
+@click.argument("num2", type=float, required=False)
 def calculate(operation, num1, num2=None):
     """Simple calculator CLI"""
     try:
         # Check for operations that require two numbers but were given only one
-        if operation in ['add', 'subtract', 'multiply', 'divide', 'power'] and num2 is None:
+        if (
+            operation in ["add", "subtract", "multiply", "divide", "power"]
+            and num2 is None
+        ):
             click.echo(f"Error: The '{operation}' operation requires two numbers.")
             sys.exit(1)
 
-        if operation == 'add':
+        if operation == "add":
             result = add(num1, num2)
-        elif operation == 'subtract':
+        elif operation == "subtract":
             result = subtract(num1, num2)
-        elif operation == 'multiply':
+        elif operation == "multiply":
             result = multiply(num1, num2)
-        elif operation == 'divide':
+        elif operation == "divide":
             result = divide(num1, num2)
-        elif operation == 'power':
+        elif operation == "power":
             result = power(num1, num2)
-        elif operation == 'square_root':
+        elif operation == "square_root":
             result = square_root(num1)
         else:
             click.echo(f"Unknown operation: {operation}")
@@ -47,5 +51,6 @@ def calculate(operation, num1, num2=None):
         click.echo(f"Unexpected error: {e}")
         sys.exit(1)
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     calculate()
